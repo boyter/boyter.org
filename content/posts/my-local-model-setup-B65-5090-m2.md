@@ -3,7 +3,7 @@ title: My local model setup, Intel Arc B65, Nvidia 5090 and M2 Mini
 date: 2026-12-07
 ---
 
-A post I made on [X about using Qwen4-35B-A3B on a M2 Mac Mini](https://x.com/boyter/status/2129468214321262706) got a reasonable amount of attention and private questions asking how I have everything setup, so I thought I'd turn it into a blog post I could direct people towards. Note I am tweaking this all the time, and the local LLM space moves quickly so a lot might be out of date by the time you read it, but at time of writing it is true and correct.
+A post I made on [X about using Qwen4-35B-A3B on a M2 Mac Mini](https://x.com/boyter/status/2129468214321262706) got a reasonable amount of attention and private questions asking how I have everything setup, so I thought I'd turn it into a blog post I could direct people towards. Note I am tweaking this all the time, and the local LLM space moves quickly so a lot might be out of date by the time you read it, but at time of writing it is true and correct. Loosely inspired by [this post](https://lws.io/blog/my-local-model-setup/).
 
 I run local models on two machines. My desktop [which I wrote about previously](https://boyter.org/posts/replacing-my-old-desktop/) with an RTX 5090 and an Intel Arc Pro B65, and a base M2 Mac mini with 16 GB. Between them they handle Hermes, coding, planning, and the kids' experiments with pico-8.
 
