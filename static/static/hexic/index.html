@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexic</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #161b26;
+      --panel2: #1e2534;
+      --text: #e8ecf4;
+      --muted: #8b94a7;
+      --accent: #4fc3f7;
+      --gold: #ffd23e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(1200px 800px at 50% -10%, #1a2233, var(--bg));
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      user-select: none;
+    }
+    #app { width: 100%; max-width: 720px; padding: 12px; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ---- Menu ---- */
+    #menu { text-align: center; }
+    #menu h1 {
+      font-size: 56px;
+      letter-spacing: 6px;
+      margin: 24px 0 4px;
+      background: linear-gradient(180deg, #fff, #9fb4d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 30px rgba(80,150,255,0.25);
+    }
+    #menu .subtitle { color: var(--muted); margin-bottom: 28px; }
+    .mode-list { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid #2a3346;
+      border-radius: 14px;
+      padding: 18px 22px;
+      width: 190px;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--panel2); }
+    .card h3 { font-size: 20px; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .diff-row { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+    .diff {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid #2a3346;
+      background: var(--panel); color: var(--muted); cursor: pointer; font-size: 14px;
+    }
+    .diff.selected { border-color: var(--accent); color: var(--text); background: var(--panel2); }
+    .hint-text { color: var(--muted); font-size: 13px; margin-top: 22px; line-height: 1.6; }
+    kbd {
+      background: #2a3346; border-radius: 5px; padding: 2px 7px; font-size: 12px;
+      border: 1px solid #3a4560; border-bottom-width: 2px; font-family: inherit;
+    }
+
+    /* ---- Game ---- */
+    #hud {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--panel); border: 1px solid #2a3346; border-radius: 12px;
+      padding: 10px 16px; margin-bottom: 10px;
+    }
+    .hud-item { text-align: center; }
+    .hud-item .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    .hud-item .value { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    #hud-clock .value { color: var(--accent); }
+    #hud-clock.warning .value { color: #ff6b57; }
+    #board-wrap { position: relative; }
+    canvas#board {
+      display: block; width: 100%; height: 640px;
+      background: #10141c; border: 1px solid #2a3346; border-radius: 12px;
+    }
+    #controls {
+      display: flex; gap: 10px; justify-content: center; margin-top: 10px;
+    }
+    .ctl {
+      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
+      border-radius: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer;
+    }
+    .ctl:hover { border-color: var(--accent); }
+    .ctl:disabled { opacity: 0.4; cursor: default; }
+
+    /* ---- Overlays ---- */
+    .overlay {
+      position: absolute; inset: 0; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(8,10,16,0.82); border-radius: 12px; z-index: 5;
+    }
+    .overlay.active { display: flex; }
+    .overlay .box { text-align: center; padding: 30px; }
+    .overlay h2 { font-size: 34px; margin-bottom: 10px; }
+    .overlay p { color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+    .overlay .big { font-size: 44px; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+    .btn {
+      background: var(--accent); color: #06121c; border: none; border-radius: 10px;
+      padding: 12px 26px; font-size: 16px; font-weight: 600; cursor: pointer; margin: 4px;
+    }
+    .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid #2a3346; }
+    .btn:hover { filter: brightness(1.1); }
+
+    #toast {
+      position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+      background: rgba(20,26,40,0.95); border: 1px solid #2a3346; color: var(--text);
+      padding: 8px 18px; border-radius: 999px; font-size: 14px; opacity: 0;
+      transition: opacity .3s ease; pointer-events: none; z-index: 6; white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+
+    /* ---- Resume (save/resume) ---- */
+    .resume { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a3346; }
+    .btn-continue {
+      background: var(--gold); color: #1a1405; border: none; border-radius: 8px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-continue:hover { filter: brightness(1.12); }
+    .resume-info { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+    /* ---- Mute button ---- */
+    .mute-btn {
+      position: fixed; top: 14px; right: 14px; z-index: 50;
+      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
+      border-radius: 10px; padding: 7px 12px; font-size: 18px; cursor: pointer; line-height: 1;
+    }
+    .mute-btn:hover { border-color: var(--accent); }
+
+    /* ---- Rotation-mode toggle ---- */
+    .toggle-btn {
+      position: fixed; top: 14px; right: 66px; z-index: 50;
+      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer; line-height: 1;
+    }
+    .toggle-btn:hover { border-color: var(--accent); }
+    .toggle-btn.active { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- MENU -->
+    <div id="menu" class="screen active">
+      <h1>HEXIC</h1>
+      <div class="subtitle">rotate &middot; match &middot; cascade</div>
+      <div class="mode-list">
+        <div class="card" data-mode="marathon">
+          <h3>Marathon</h3>
+          <p>Clear combos to climb 7 levels. Bombs tick down — defuse them with stars.</p>
+          <div class="resume" style="display:none">
+            <button class="btn-continue">&#9654; Continue</button>
+            <span class="resume-info"></span>
+          </div>
+        </div>
+        <div class="card" data-mode="timed">
+          <h3>Timed</h3>
+          <p>Same climb, but the clock is always draining. Clusters refill it.</p>
+          <div class="resume" style="display:none">
+            <button class="btn-continue">&#9654; Continue</button>
+            <span class="resume-info"></span>
+          </div>
+        </div>
+        <div class="card" data-mode="survival">
+          <h3>Survival</h3>
+          <p>No refills. Clear the board before the locks win. Flowers unlock everything.</p>
+          <div class="resume" style="display:none">
+            <button class="btn-continue">&#9654; Continue</button>
+            <span class="resume-info"></span>
+          </div>
+        </div>
+      </div>
+      <div class="diff-row">
+        <div class="diff" data-diff="easy">Easy</div>
+        <div class="diff selected" data-diff="medium">Medium</div>
+        <div class="diff" data-diff="hard">Hard</div>
+      </div>
+      <div class="hint-text">
+        <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> move cursor &nbsp;&middot;&nbsp;
+        <kbd>A</kbd>/<kbd>R</kbd> rotate clockwise &nbsp;&middot;&nbsp;
+        <kbd>X</kbd>/<kbd>L</kbd> rotate counter-clockwise<br/>
+        <kbd>P</kbd> pause &nbsp;&middot;&nbsp; <kbd>H</kbd> hint &nbsp;&middot;&nbsp; click a junction to aim
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="game" class="screen">
+      <div id="hud">
+        <div class="hud-item"><div class="label">Score</div><div class="value" id="hud-score">0</div></div>
+        <div class="hud-item"><div class="label" id="hud-level-label">Level</div><div class="value" id="hud-level">1</div></div>
+        <div class="hud-item"><div class="label" id="hud-mid-label">Combos</div><div class="value" id="hud-mid">50</div></div>
+        <div class="hud-item" id="hud-clock" style="display:none"><div class="label">Clock</div><div class="value" id="hud-clock-value">60.0</div></div>
+      </div>
+      <div id="board-wrap">
+        <canvas id="board"></canvas>
+        <div id="toast"></div>
+        <div class="overlay" id="overlay-pause">
+          <div class="box">
+            <h2>Paused</h2>
+            <p>The clock and bombs are frozen.</p>
+            <button class="btn" id="btn-resume">Resume</button>
+            <button class="btn secondary" id="btn-quit-pause">Quit to menu</button>
+          </div>
+        </div>
+        <div class="overlay" id="overlay-over">
+          <div class="box">
+            <h2 id="over-title">Game over</h2>
+            <div class="big" id="over-score">0</div>
+            <p id="over-reason"></p>
+            <button class="btn" id="btn-again">Play again</button>
+            <button class="btn secondary" id="btn-menu">Menu</button>
+          </div>
+        </div>
+      </div>
+      <div id="controls">
+        <button class="ctl" id="btn-ccw" title="Rotate counter-clockwise (X)">&#8634; CCW</button>
+        <button class="ctl" id="btn-pause" title="Pause (P)">Pause</button>
+        <button class="ctl" id="btn-cw" title="Rotate clockwise (A)">CW &#8635;</button>
+      </div>
+    </div>
+  </div>
+  <button id="btn-rotation" class="toggle-btn" title="Rotation mode (O)">1-step</button>
+  <button id="btn-mute" class="mute-btn" title="Mute (M)">&#128266;</button>
+  <script type="module" src="./src/render/main.js"></script>
+</body>
+</html>
