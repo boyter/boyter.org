@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boyter.org mockup 06 (Midnight Cards) &mdash; Home</title>
+<style>
+/* ============================================================
+   Midnight Cards &mdash; design mockup for boyter.org (option 6)
+   Modern dark UI. Floating rounded cards on a deep navy field, gradient accent, soft shadows. Sidebar visible on wide screens.
+   ============================================================ */
+
+:root { --bg:#0d1020; --card:#161b30; --card2:#1b2138; --ink:#dfe3f0; --muted:#7c85a3; --rule:#232a45; --accent1:#6d8dff; --accent2:#39d0d8; }
+* { margin:0; box-sizing:border-box; }
+html { background:var(--bg); }
+body { font-family:Inter,system-ui,'Segoe UI',Roboto,sans-serif; background:radial-gradient(1200px 600px at 80% -10%, #1a2145 0%, var(--bg) 55%); color:var(--ink); line-height:1.65; font-size:1rem; }
+.page { max-width:62rem; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+.site-header { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.site-title { font-size:1.4rem; font-weight:800; letter-spacing:-.02em; text-decoration:none; background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.site-tag { display:none; }
+.site-nav { display:flex; gap:.4rem; }
+.site-nav a { color:var(--muted); text-decoration:none; font-size:.9rem; padding:.45rem .9rem; border-radius:999px; }
+.site-nav a:hover { color:var(--ink); background:var(--card2); }
+.layout { display:grid; grid-template-columns:1fr; gap:1.5rem; }
+@media (min-width:900px) { .layout { grid-template-columns:1fr 16rem; } .sidebar { display:block; } }
+.content { background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:2rem; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.sidebar { display:none; }
+.side-card { background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:1.25rem 1.4rem; margin-bottom:1.25rem; }
+.side-card h3 { font-size:.75rem; text-transform:uppercase; letter-spacing:.15em; color:var(--accent2); margin-bottom:.6rem; }
+.side-card p,.side-card li { font-size:.9rem; color:var(--muted); }
+.side-card ul { list-style:none; padding:0; }
+.side-card li { margin:.35rem 0; }
+.page-title { font-size:.8rem; text-transform:uppercase; letter-spacing:.2em; color:var(--muted); margin-bottom:1.25rem; }
+.post-list { list-style:none; padding:0; display:grid; gap:.6rem; }
+.post-list li { background:var(--card2); border:1px solid var(--rule); border-radius:10px; padding:.8rem 1rem; display:flex; gap:1rem; align-items:baseline; }
+.post-list li:hover { border-color:var(--accent1); }
+.post-list a { color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; flex:1; }
+.date { font-size:.75rem; color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
+.post-title { font-size:1.9rem; letter-spacing:-.02em; line-height:1.25; margin-bottom:.75rem; }
+.post-meta { color:var(--muted); font-size:.85rem; margin-bottom:2rem; }
+.post-meta .sep { margin:0 .5em; }
+.content h2 { font-size:1.3rem; margin:2.25rem 0 .9rem; }
+p { margin-bottom:1.1rem; }
+a { color:var(--accent1); }
+blockquote { border-left:3px solid var(--accent1); background:rgba(109,141,255,.07); margin:1.5rem 0; padding:.75rem 1.25rem; border-radius:0 10px 10px 0; }
+pre { background:#0a0d1a; border:1px solid var(--rule); border-radius:10px; padding:1.1rem; overflow-x:auto; margin-bottom:1.5rem; font-size:.85rem; line-height:1.55; }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.875em; }
+ul { margin:0 0 1.25rem; padding-left:1.4rem; }
+.site-footer { margin-top:2.5rem; text-align:center; color:var(--muted); font-size:.85rem; }
+.site-footer a { color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="site-title" href="index.html">Ben E. C. Boyter</a>
+      <div class="site-tag">Code, performance, search &amp; the occasional rant</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Talks</a>
+      <a href="#">Hexic</a>
+      <a href="#">RSS</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="content">
+
+      <h1 class="page-title">Recent posts</h1>
+      <ul class="post-list">
+      <li><span class="date">2026-08-23</span><a href="post.html">Sloc Cloc and Code 4.0 (scc) &mdash; Finding the files that need the most attention</a></li>
+      <li><span class="date">2026-07-21</span><a href="post.html">Fortified Wines &mdash; The underappreciated drink</a></li>
+      <li><span class="date">2025-05-06</span><a href="post.html">Code Search Ranking: A Benchmark Across 4 Tools and 41 Queries</a></li>
+      <li><span class="date">2024-05-27</span><a href="post.html">Improving lc's performance &mdash; Optimising the hell out of a Go application</a></li>
+      <li><span class="date">2023-05-16</span><a href="post.html">How to start a Go project in 2023</a></li>
+      <li><span class="date">2022-11-22</span><a href="post.html">Building a custom code search index in Go for searchcode.com</a></li>
+      <li><span class="date">2018-11-27</span><a href="post.html">Expert Excuses for Not Writing Unit Tests</a></li>
+      <li><span class="date">2018-09-19</span><a href="post.html">Sloc Cloc and Code Revisited &mdash; Optimizing an already fast Go application</a></li>
+      <li><span class="date">2018-04-16</span><a href="post.html">Sloc Cloc and Code &mdash; What happened on the way to faster Cloc</a></li>
+      <li><span class="date">2017-05-08</span><a href="post.html">Identify software licenses in Python using vector space search &amp; ngram keywords</a></li>
+      </ul>
+
+    </main>
+    <aside class="sidebar">
+      <div class="side-card about-card">
+        <h3>About</h3>
+        <p>I'm Ben Boyter. I build things that count code, search it and make it faster. Creator of <code>scc</code>, <code>cs</code> and searchcode.</p>
+      </div>
+      <div class="side-card links-card">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; Ben Boyter &middot; Built with Hugo &middot; <a href="#">RSS</a></p>
+  </footer>
+</div>
+</body>
+</html>

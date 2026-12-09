@@ -6,18 +6,18 @@
   <title>Hexic</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --panel: #161b26;
-      --panel2: #1e2534;
-      --text: #e8ecf4;
-      --muted: #8b94a7;
+      --bg: #7ab8d8;
+      --panel: rgba(20, 60, 90, 0.75);
+      --panel2: rgba(30, 80, 120, 0.8);
+      --text: #ffffff;
+      --muted: #c0dce9;
       --accent: #4fc3f7;
       --gold: #ffd23e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: radial-gradient(1200px 800px at 50% -10%, #1a2233, var(--bg));
+      background: radial-gradient(1200px 800px at 50% -10%, #a8d8f0, #5a9cc0);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       display: flex;
@@ -37,43 +37,46 @@
       font-size: 56px;
       letter-spacing: 6px;
       margin: 24px 0 4px;
-      background: linear-gradient(180deg, #fff, #9fb4d8);
+      background: linear-gradient(180deg, #fff, #d0e8ff);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 6px 30px rgba(80,150,255,0.25);
+      text-shadow: 0 6px 30px rgba(0,80,150,0.3);
     }
     #menu .subtitle { color: var(--muted); margin-bottom: 28px; }
     .mode-list { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
     .card {
       background: var(--panel);
-      border: 1px solid #2a3346;
+      border: 1px solid rgba(100, 180, 230, 0.4);
       border-radius: 14px;
       padding: 18px 22px;
       width: 190px;
       cursor: pointer;
       transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      backdrop-filter: blur(8px);
     }
     .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--panel2); }
     .card h3 { font-size: 20px; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 13px; line-height: 1.4; }
     .diff-row { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
     .diff {
-      padding: 8px 18px; border-radius: 999px; border: 1px solid #2a3346;
+      padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(100, 180, 230, 0.4);
       background: var(--panel); color: var(--muted); cursor: pointer; font-size: 14px;
+      backdrop-filter: blur(8px);
     }
     .diff.selected { border-color: var(--accent); color: var(--text); background: var(--panel2); }
     .hint-text { color: var(--muted); font-size: 13px; margin-top: 22px; line-height: 1.6; }
     kbd {
-      background: #2a3346; border-radius: 5px; padding: 2px 7px; font-size: 12px;
-      border: 1px solid #3a4560; border-bottom-width: 2px; font-family: inherit;
+      background: rgba(20, 60, 90, 0.6); border-radius: 5px; padding: 2px 7px; font-size: 12px;
+      border: 1px solid rgba(100, 180, 230, 0.4); border-bottom-width: 2px; font-family: inherit;
     }
 
     /* ---- Game ---- */
     #hud {
       display: flex; justify-content: space-between; align-items: center;
-      background: var(--panel); border: 1px solid #2a3346; border-radius: 12px;
-      padding: 10px 16px; margin-bottom: 10px;
+      background: var(--panel); border: 1px solid rgba(100, 180, 230, 0.4);
+      border-radius: 12px; padding: 10px 16px; margin-bottom: 10px;
+      backdrop-filter: blur(8px);
     }
     .hud-item { text-align: center; }
     .hud-item .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
@@ -83,14 +86,16 @@
     #board-wrap { position: relative; }
     canvas#board {
       display: block; width: 100%; height: 640px;
-      background: #10141c; border: 1px solid #2a3346; border-radius: 12px;
+      background: #a8cfe8; border: 1px solid rgba(100, 180, 230, 0.4);
+      border-radius: 12px;
     }
     #controls {
       display: flex; gap: 10px; justify-content: center; margin-top: 10px;
     }
     .ctl {
-      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
-      border-radius: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer;
+      background: var(--panel); border: 1px solid rgba(100, 180, 230, 0.4);
+      color: var(--text); border-radius: 10px; padding: 10px 18px; font-size: 15px;
+      cursor: pointer; backdrop-filter: blur(8px);
     }
     .ctl:hover { border-color: var(--accent); }
     .ctl:disabled { opacity: 0.4; cursor: default; }
@@ -99,7 +104,8 @@
     .overlay {
       position: absolute; inset: 0; display: none;
       align-items: center; justify-content: center;
-      background: rgba(8,10,16,0.82); border-radius: 12px; z-index: 5;
+      background: rgba(10, 40, 60, 0.85); border-radius: 12px; z-index: 5;
+      backdrop-filter: blur(4px);
     }
     .overlay.active { display: flex; }
     .overlay .box { text-align: center; padding: 30px; }
@@ -110,19 +116,20 @@
       background: var(--accent); color: #06121c; border: none; border-radius: 10px;
       padding: 12px 26px; font-size: 16px; font-weight: 600; cursor: pointer; margin: 4px;
     }
-    .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid #2a3346; }
+    .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid rgba(100, 180, 230, 0.4); }
     .btn:hover { filter: brightness(1.1); }
 
     #toast {
       position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
-      background: rgba(20,26,40,0.95); border: 1px solid #2a3346; color: var(--text);
-      padding: 8px 18px; border-radius: 999px; font-size: 14px; opacity: 0;
-      transition: opacity .3s ease; pointer-events: none; z-index: 6; white-space: nowrap;
+      background: rgba(10, 40, 60, 0.9); border: 1px solid rgba(100, 180, 230, 0.4);
+      color: var(--text); padding: 8px 18px; border-radius: 999px; font-size: 14px;
+      opacity: 0; transition: opacity .3s ease; pointer-events: none; z-index: 6;
+      white-space: nowrap; backdrop-filter: blur(6px);
     }
     #toast.show { opacity: 1; }
 
     /* ---- Resume (save/resume) ---- */
-    .resume { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a3346; }
+    .resume { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(100, 180, 230, 0.3); }
     .btn-continue {
       background: var(--gold); color: #1a1405; border: none; border-radius: 8px;
       padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -133,16 +140,18 @@
     /* ---- Mute button ---- */
     .mute-btn {
       position: fixed; top: 14px; right: 14px; z-index: 50;
-      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
-      border-radius: 10px; padding: 7px 12px; font-size: 18px; cursor: pointer; line-height: 1;
+      background: var(--panel); border: 1px solid rgba(100, 180, 230, 0.4);
+      color: var(--text); border-radius: 10px; padding: 7px 12px; font-size: 18px;
+      cursor: pointer; line-height: 1; backdrop-filter: blur(8px);
     }
     .mute-btn:hover { border-color: var(--accent); }
 
     /* ---- Rotation-mode toggle ---- */
     .toggle-btn {
       position: fixed; top: 14px; right: 66px; z-index: 50;
-      background: var(--panel); border: 1px solid #2a3346; color: var(--text);
-      border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer; line-height: 1;
+      background: var(--panel); border: 1px solid rgba(100, 180, 230, 0.4);
+      color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 13px;
+      cursor: pointer; line-height: 1; backdrop-filter: blur(8px);
     }
     .toggle-btn:hover { border-color: var(--accent); }
     .toggle-btn.active { border-color: var(--accent); color: var(--accent); }

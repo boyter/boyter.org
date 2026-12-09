@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boyter.org mockup 04 (Swiss / Brutalist) &mdash; Article</title>
+<style>
+/* ============================================================
+   Swiss / Brutalist &mdash; design mockup for boyter.org (option 4)
+   International typographic style. Huge black type, heavy rules, one red accent, numbered index rows. High contrast, zero decoration.
+   ============================================================ */
+
+:root { --ink:#111; --muted:#767676; --rule:#111; --red:#e63329; --bg:#fff; }
+* { margin:0; box-sizing:border-box; }
+html { background:var(--bg); }
+body { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; font-size:1rem; }
+.page { max-width:64rem; margin:0 auto; padding:0 2rem 4rem; }
+.site-header { display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; flex-wrap:wrap; padding:2rem 0 1.25rem; border-bottom:6px solid var(--rule); }
+.site-title { font-size:clamp(2.2rem,6vw,4.2rem); font-weight:800; letter-spacing:-.03em; line-height:.95; color:var(--ink); text-decoration:none; text-transform:uppercase; }
+.site-tag { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.1em; margin-top:.6rem; }
+.site-nav { display:flex; gap:0; }
+.site-nav a { color:var(--ink); text-decoration:none; text-transform:uppercase; font-size:.8rem; letter-spacing:.1em; padding:.6rem 1rem; border:2px solid var(--rule); border-left:none; }
+.site-nav a:first-child { border-left:2px solid var(--rule); }
+.site-nav a:hover { background:var(--red); color:#fff; border-color:var(--red); }
+.sidebar { display:none; }
+.page-title { font-size:.85rem; text-transform:uppercase; letter-spacing:.25em; color:var(--muted); margin:3rem 0 0; font-weight:700; }
+.post-list { list-style:none; padding:0; margin-top:1rem; counter-reset:idx; }
+.post-list li { display:flex; gap:1.5rem; align-items:baseline; padding:1rem 0; border-bottom:2px solid var(--rule); counter-increment:idx; }
+.post-list li::before { content:counter(idx,decimal-leading-zero); font-weight:800; color:var(--red); font-size:.9rem; }
+.post-list a { color:var(--ink); text-decoration:none; font-size:1.35rem; font-weight:700; letter-spacing:-.01em; flex:1; }
+.post-list a:hover { background:var(--ink); color:#fff; }
+.date { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; flex-shrink:0; }
+.post-title { font-size:clamp(2rem,5vw,3.4rem); font-weight:800; letter-spacing:-.03em; line-height:1.02; margin:2.5rem 0 1rem; max-width:22ch; }
+.post-meta { display:inline-block; background:var(--ink); color:#fff; padding:.3rem .8rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; margin-bottom:2.5rem; }
+.post-meta .sep { margin:0 .5em; }
+.content h2 { font-size:1.6rem; font-weight:800; letter-spacing:-.02em; margin:2.75rem 0 1rem; padding-bottom:.4rem; border-bottom:3px solid var(--rule); }
+p { margin-bottom:1.2rem; max-width:65ch; }
+a { color:var(--red); }
+blockquote { border-left:8px solid var(--red); margin:2rem 0; padding:.25rem 1.5rem; font-size:1.15rem; font-weight:600; }
+pre { background:var(--ink); color:#fff; padding:1.25rem; overflow-x:auto; margin-bottom:1.5rem; font-size:.85rem; line-height:1.5; }
+code { font-family:'Courier New',monospace; font-size:.9em; }
+pre code { color:inherit; }
+ul { margin:0 0 1.5rem; padding-left:1.25rem; max-width:65ch; }
+li { margin:.35rem 0; }
+li::marker { color:var(--red); font-weight:800; }
+.site-footer { margin-top:5rem; padding-top:1rem; border-top:6px solid var(--rule); font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+.site-footer a { color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="site-title" href="index.html">Ben E. C. Boyter</a>
+      <div class="site-tag">Code, performance, search &amp; the occasional rant</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Talks</a>
+      <a href="#">Hexic</a>
+      <a href="#">RSS</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="content">
+
+      <article class="post">
+        <h1 class="post-title">Improving lc's performance &mdash; Optimising the hell out of a Go application</h1>
+        <div class="post-meta"><span class="date">2024-05-27</span><span class="sep">&middot;</span><span>1,400 words</span></div>
+        <p><a href="#">https://blog.sourced.tech/post/gld/</a></p>
+        <p>Oh its on now. I can take a log of what I learn from optimising <a href="#">sloc cloc and code</a> and apply it here.</p>
+        <p>Called out publicly. Its on now anonymous internet person, this slight against my honour cannot be bourne! To be honest I was starting to add license checking into <a href="#">searchcode</a> and was looking through how I implemented anyway.</p>
+        <h2>Walking the tree</h2>
+        <p>In the main.go entrypoint it has the following.</p>
+        <pre><code>wg.Add(nargs)
+for i, arg := range args {
+    go func(i int, arg string) {
+        defer wg.Done()
+        matches, err := process(arg)
+        res := result{Arg: arg, Matches: matches, Err: err}
+        results &lt;- res
+    }(i, arg)
+}</code></pre>
+        <blockquote><p>In my defence, License Checker (<code>lc</code>) was never designed to be fast. In fact as it came from a Python script, any performance improvements were a result of moving to Go and not though me trying to be clever.</p></blockquote>
+        <p>One thing I did was download the source of <em>license-detector</em> and have a trawl through the code to determine what they were doing differently (isn't free/open source software wonderful). The first thing I noticed was how they walk the file tree.</p>
+        <ul>
+          <li>Parallel walks instead of sequential ones</li>
+          <li>Avoiding <code>stat()</code> where a <code>readdir</code> will do</li>
+          <li>Batching results into buffered channels</li>
+        </ul>
+        <h2>Results</h2>
+        <p>The end result was a 3.2x improvement on the same corpus, using half the memory. Full numbers and remaining ideas below.</p>
+      </article>
+
+    </main>
+    <aside class="sidebar">
+      <div class="side-card about-card">
+        <h3>About</h3>
+        <p>I'm Ben Boyter. I build things that count code, search it and make it faster. Creator of <code>scc</code>, <code>cs</code> and searchcode.</p>
+      </div>
+      <div class="side-card links-card">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; Ben Boyter &middot; Built with Hugo &middot; <a href="#">RSS</a></p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boyter.org mockup 01 (Paper) &mdash; Article</title>
+<style>
+/* ============================================================
+   Paper &mdash; design mockup for boyter.org (option 1)
+   Quiet literary minimalism. Serif type, generous whitespace, hairline rules. Closest cousin of the current site, but calmer.
+   ============================================================ */
+
+:root { --ink:#22252a; --muted:#8a8f98; --rule:#e6e4de; --link:#4a3f8c; --bg:#fffefb; }
+* { margin:0; box-sizing:border-box; }
+html { background:var(--bg); }
+body { font-family:Georgia,'Times New Roman',serif; color:var(--ink); line-height:1.7; font-size:1.05rem; }
+.page { max-width:44rem; margin:0 auto; padding:3.5rem 1.5rem 4rem; }
+.site-header { text-align:center; margin-bottom:3.5rem; }
+.site-title { font-size:1.35rem; letter-spacing:.02em; color:var(--ink); text-decoration:none; font-variant:small-caps; }
+.site-tag { color:var(--muted); font-style:italic; font-size:.95rem; margin-top:.35rem; }
+.site-nav { margin-top:1.25rem; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.6rem 0; display:flex; justify-content:center; gap:2rem; font-size:.9rem; }
+.site-nav a { color:var(--muted); text-decoration:none; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+.site-nav a:hover { color:var(--ink); }
+.sidebar { display:none; }
+.page-title { font-size:1rem; font-variant:small-caps; letter-spacing:.1em; color:var(--muted); text-align:center; font-weight:normal; margin-bottom:1.75rem; }
+.post-list { list-style:none; padding:0; }
+.post-list li { display:flex; gap:1.25rem; align-items:baseline; padding:.65rem 0; border-bottom:1px solid var(--rule); }
+.post-list li:last-child { border-bottom:none; }
+.date { font-family:'Courier New',monospace; font-size:.8rem; color:var(--muted); flex-shrink:0; width:9ch; }
+.post-list a { color:var(--ink); text-decoration:none; }
+.post-list a:hover { color:var(--link); }
+.post-title { font-size:1.9rem; line-height:1.3; font-weight:normal; margin-bottom:.5rem; }
+.post-meta { color:var(--muted); font-size:.85rem; margin-bottom:2.25rem; font-family:'Courier New',monospace; }
+.post-meta .sep { margin:0 .5em; }
+.content h2 { font-size:1.3rem; font-weight:normal; margin:2.25rem 0 .75rem; }
+p { margin-bottom:1.15rem; }
+a { color:var(--link); }
+blockquote { margin:1.75rem 0; padding:0 1.5rem; color:#555; font-style:italic; border-left:2px solid var(--rule); }
+pre { background:#f7f6f2; padding:1rem 1.25rem; overflow-x:auto; margin:0 0 1.5rem; font-size:.85rem; line-height:1.5; }
+code { font-family:'Courier New',monospace; font-size:.9em; }
+pre code { background:none; }
+ul { margin:0 0 1.25rem 1.25rem; }
+.site-footer { margin-top:4rem; padding-top:1.25rem; border-top:1px solid var(--rule); text-align:center; color:var(--muted); font-size:.85rem; }
+.site-footer a { color:var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="site-title" href="index.html">Ben E. C. Boyter</a>
+      <div class="site-tag">Code, performance, search &amp; the occasional rant</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Talks</a>
+      <a href="#">Hexic</a>
+      <a href="#">RSS</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="content">
+
+      <article class="post">
+        <h1 class="post-title">Improving lc's performance &mdash; Optimising the hell out of a Go application</h1>
+        <div class="post-meta"><span class="date">2024-05-27</span><span class="sep">&middot;</span><span>1,400 words</span></div>
+        <p><a href="#">https://blog.sourced.tech/post/gld/</a></p>
+        <p>Oh its on now. I can take a log of what I learn from optimising <a href="#">sloc cloc and code</a> and apply it here.</p>
+        <p>Called out publicly. Its on now anonymous internet person, this slight against my honour cannot be bourne! To be honest I was starting to add license checking into <a href="#">searchcode</a> and was looking through how I implemented anyway.</p>
+        <h2>Walking the tree</h2>
+        <p>In the main.go entrypoint it has the following.</p>
+        <pre><code>wg.Add(nargs)
+for i, arg := range args {
+    go func(i int, arg string) {
+        defer wg.Done()
+        matches, err := process(arg)
+        res := result{Arg: arg, Matches: matches, Err: err}
+        results &lt;- res
+    }(i, arg)
+}</code></pre>
+        <blockquote><p>In my defence, License Checker (<code>lc</code>) was never designed to be fast. In fact as it came from a Python script, any performance improvements were a result of moving to Go and not though me trying to be clever.</p></blockquote>
+        <p>One thing I did was download the source of <em>license-detector</em> and have a trawl through the code to determine what they were doing differently (isn't free/open source software wonderful). The first thing I noticed was how they walk the file tree.</p>
+        <ul>
+          <li>Parallel walks instead of sequential ones</li>
+          <li>Avoiding <code>stat()</code> where a <code>readdir</code> will do</li>
+          <li>Batching results into buffered channels</li>
+        </ul>
+        <h2>Results</h2>
+        <p>The end result was a 3.2x improvement on the same corpus, using half the memory. Full numbers and remaining ideas below.</p>
+      </article>
+
+    </main>
+    <aside class="sidebar">
+      <div class="side-card about-card">
+        <h3>About</h3>
+        <p>I'm Ben Boyter. I build things that count code, search it and make it faster. Creator of <code>scc</code>, <code>cs</code> and searchcode.</p>
+      </div>
+      <div class="side-card links-card">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; Ben Boyter &middot; Built with Hugo &middot; <a href="#">RSS</a></p>
+  </footer>
+</div>
+</body>
+</html>

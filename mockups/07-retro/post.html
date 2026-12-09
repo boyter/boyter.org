@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boyter.org mockup 07 (Retro 1997) &mdash; Article</title>
+<style>
+/* ============================================================
+   Retro 1997 &mdash; design mockup for boyter.org (option 7)
+   Nostalgia revival: grey chrome, bevelled borders, tiled starfield, blinking-ish accents. Deliberately anachronistic, weirdly charming.
+   ============================================================ */
+
+:root { --chrome:#c0c0c0; --ink:#000; --navy:#000080; --teal:#008080; --hot:#ff00ff; }
+* { margin:0; box-sizing:border-box; }
+html { background:#000; }
+body { font-family:'Times New Roman',Times,serif; color:var(--ink); line-height:1.5; font-size:1.05rem;
+  background:repeating-conic-gradient(#000 0% 25%, #111 0% 50%) 0 0/8px 8px; }
+.page { max-width:46rem; margin:1.5rem auto; background:var(--chrome); border:3px outset #dfdfdf; padding:0; }
+.site-header { background:linear-gradient(90deg,var(--navy),var(--teal)); padding:.9rem 1.2rem; border-bottom:3px ridge #dfdfdf; }
+.site-title { font-family:'Comic Sans MS','Comic Sans',cursive; font-size:1.7rem; color:#ffff00; text-decoration:none; text-shadow:2px 2px 0 #000; }
+.site-tag { color:#7fffd4; font-family:'Courier New',monospace; font-size:.8rem; }
+.site-tag::before { content:'~ '; }
+.site-nav { display:flex; gap:.4rem; flex-wrap:wrap; padding:.5rem .8rem; background:#d4d0c8; border-bottom:2px groove #fff; }
+.site-nav a { font-family:Arial,Helvetica,sans-serif; font-size:.8rem; color:var(--navy); text-decoration:none; background:var(--chrome); border:2px outset #fff; padding:.15rem .7rem; }
+.site-nav a:hover { border-style:inset; background:#ffffcc; }
+.sidebar { display:none; }
+.page-title { font-family:Arial,sans-serif; font-size:.85rem; background:var(--navy); color:#fff; padding:.2rem .8rem; margin:1rem .8rem 0; display:inline-block; }
+.post-list { list-style:none; padding:0 1.2rem; margin:.75rem 0 1rem; }
+.post-list li { padding:.35rem 0; border-bottom:1px dotted #808080; }
+.post-list li::before { content:'\25BA\0020'; color:var(--teal); font-size:.7em; }
+.post-list a { color:var(--navy); text-decoration:underline; }
+.post-list a:hover { color:var(--hot); background:#ffff00; }
+.date { font-family:'Courier New',monospace; font-size:.8rem; color:#444; }
+.content { padding:.5rem 1.4rem 1.4rem; }
+.post-title { font-family:'Comic Sans MS',cursive; font-size:1.5rem; color:var(--navy); margin:1rem 0 .25rem; }
+.post-meta { font-family:'Courier New',monospace; font-size:.8rem; color:#444; margin-bottom:1.25rem; }
+.post-meta .sep { margin:0 .4em; }
+h2 { font-family:Arial,sans-serif; color:var(--teal); border-bottom:3px double #808080; padding-bottom:.15rem; margin:1.5rem 0 .6rem; }
+p { margin-bottom:1rem; }
+a { color:var(--navy); }
+blockquote { background:#ffffcc; border:2px dashed #cc9900; padding:.6rem 1rem; margin:1rem 0; }
+pre { background:#000; color:#0f0; border:3px inset #808080; padding:.8rem; overflow-x:auto; margin-bottom:1.2rem; font-size:.8rem; }
+code { font-family:'Courier New',monospace; }
+ul { margin:0 0 1.2rem 1.6rem; }
+.site-footer { background:#d4d0c8; border-top:2px groove #fff; padding:.6rem; text-align:center; font-family:'Courier New',monospace; font-size:.75rem; }
+.site-footer::before { content:'*** Best viewed at 800x600 ***  You are visitor 001337  ***'; display:block; margin-bottom:.4rem; color:#444; }
+.site-footer a { color:var(--navy); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="site-title" href="index.html">Ben E. C. Boyter</a>
+      <div class="site-tag">Code, performance, search &amp; the occasional rant</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Talks</a>
+      <a href="#">Hexic</a>
+      <a href="#">RSS</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="content">
+
+      <article class="post">
+        <h1 class="post-title">Improving lc's performance &mdash; Optimising the hell out of a Go application</h1>
+        <div class="post-meta"><span class="date">2024-05-27</span><span class="sep">&middot;</span><span>1,400 words</span></div>
+        <p><a href="#">https://blog.sourced.tech/post/gld/</a></p>
+        <p>Oh its on now. I can take a log of what I learn from optimising <a href="#">sloc cloc and code</a> and apply it here.</p>
+        <p>Called out publicly. Its on now anonymous internet person, this slight against my honour cannot be bourne! To be honest I was starting to add license checking into <a href="#">searchcode</a> and was looking through how I implemented anyway.</p>
+        <h2>Walking the tree</h2>
+        <p>In the main.go entrypoint it has the following.</p>
+        <pre><code>wg.Add(nargs)
+for i, arg := range args {
+    go func(i int, arg string) {
+        defer wg.Done()
+        matches, err := process(arg)
+        res := result{Arg: arg, Matches: matches, Err: err}
+        results &lt;- res
+    }(i, arg)
+}</code></pre>
+        <blockquote><p>In my defence, License Checker (<code>lc</code>) was never designed to be fast. In fact as it came from a Python script, any performance improvements were a result of moving to Go and not though me trying to be clever.</p></blockquote>
+        <p>One thing I did was download the source of <em>license-detector</em> and have a trawl through the code to determine what they were doing differently (isn't free/open source software wonderful). The first thing I noticed was how they walk the file tree.</p>
+        <ul>
+          <li>Parallel walks instead of sequential ones</li>
+          <li>Avoiding <code>stat()</code> where a <code>readdir</code> will do</li>
+          <li>Batching results into buffered channels</li>
+        </ul>
+        <h2>Results</h2>
+        <p>The end result was a 3.2x improvement on the same corpus, using half the memory. Full numbers and remaining ideas below.</p>
+      </article>
+
+    </main>
+    <aside class="sidebar">
+      <div class="side-card about-card">
+        <h3>About</h3>
+        <p>I'm Ben Boyter. I build things that count code, search it and make it faster. Creator of <code>scc</code>, <code>cs</code> and searchcode.</p>
+      </div>
+      <div class="side-card links-card">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; Ben Boyter &middot; Built with Hugo &middot; <a href="#">RSS</a></p>
+  </footer>
+</div>
+</body>
+</html>

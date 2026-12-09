@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boyter.org mockup 02 (Terminal) &mdash; Home</title>
+<style>
+/* ============================================================
+   Terminal &mdash; design mockup for boyter.org (option 2)
+   Lives in a terminal, sites it shows. Phosphor green on black, monospace everything, prompt-style chrome.
+   ============================================================ */
+
+:root { --bg:#0a0f0a; --fg:#9fd8a0; --bright:#33ff77; --dim:#3f6b46; --rule:#1c2f1f; --amber:#ffcc55; }
+* { margin:0; box-sizing:border-box; }
+html { background:var(--bg); }
+body { font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace; background:var(--bg); color:var(--fg); line-height:1.65; font-size:.95rem; }
+.page { max-width:52rem; margin:0 auto; padding:2rem 1.25rem 3rem; }
+.site-header { border:1px solid var(--rule); padding:1rem 1.25rem; margin-bottom:2rem; }
+.site-title { color:var(--bright); text-decoration:none; font-weight:bold; font-size:1.15rem; }
+.site-title::before { content:'$ '; color:var(--dim); }
+.site-title:hover { text-decoration:underline; }
+.site-tag { color:var(--dim); margin-top:.25rem; }
+.site-tag::before { content:'// '; }
+.site-nav { margin-top:.9rem; display:flex; gap:1.5rem; flex-wrap:wrap; }
+.site-nav a { color:var(--fg); text-decoration:none; }
+.site-nav a::before { content:'./'; color:var(--dim); }
+.site-nav a:hover { color:var(--bright); text-decoration:underline; }
+.sidebar { display:none; }
+.page-title { font-size:1rem; color:var(--amber); font-weight:normal; margin-bottom:1.25rem; }
+.page-title::before { content:'ls -t posts/'; color:var(--dim); }
+.post-list { list-style:none; padding:0; border:1px solid var(--rule); }
+.post-list li { display:flex; gap:1rem; padding:.5rem 1rem; border-bottom:1px dashed var(--rule); }
+.post-list li:last-child { border-bottom:none; }
+.post-list li:hover { background:#101810; }
+.date { color:var(--dim); flex-shrink:0; }
+.post-list a { color:var(--fg); text-decoration:none; }
+.post-list a:hover { color:var(--bright); }
+.post-title { color:var(--bright); font-size:1.3rem; margin-bottom:.35rem; }
+.post-title::before { content:'# '; color:var(--dim); }
+.post-meta { color:var(--dim); margin-bottom:2rem; }
+.content h2 { color:var(--amber); font-size:1.05rem; margin:2rem 0 .75rem; font-weight:normal; }
+.content h2::before { content:'## '; color:var(--dim); }
+p { margin-bottom:1.1rem; }
+a { color:var(--bright); }
+blockquote { border-left:2px solid var(--dim); margin:1.5rem 0; padding:.25rem 1.25rem; color:#7fb383; }
+pre { background:#0d150d; border:1px solid var(--rule); padding:1rem; overflow-x:auto; margin-bottom:1.5rem; font-size:.85rem; line-height:1.5; }
+code { font-size:.9em; color:#c9e8cb; }
+ul { margin:0 0 1.25rem; padding-left:1.5rem; }
+ul li::marker { content:'> '; color:var(--dim); }
+.site-footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--dim); font-size:.85rem; }
+.site-footer a { color:var(--dim); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="masthead">
+      <a class="site-title" href="index.html">Ben E. C. Boyter</a>
+      <div class="site-tag">Code, performance, search &amp; the occasional rant</div>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">Posts</a>
+      <a href="#">About</a>
+      <a href="#">Talks</a>
+      <a href="#">Hexic</a>
+      <a href="#">RSS</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="content">
+
+      <h1 class="page-title">Recent posts</h1>
+      <ul class="post-list">
+      <li><span class="date">2026-08-23</span><a href="post.html">Sloc Cloc and Code 4.0 (scc) &mdash; Finding the files that need the most attention</a></li>
+      <li><span class="date">2026-07-21</span><a href="post.html">Fortified Wines &mdash; The underappreciated drink</a></li>
+      <li><span class="date">2025-05-06</span><a href="post.html">Code Search Ranking: A Benchmark Across 4 Tools and 41 Queries</a></li>
+      <li><span class="date">2024-05-27</span><a href="post.html">Improving lc's performance &mdash; Optimising the hell out of a Go application</a></li>
+      <li><span class="date">2023-05-16</span><a href="post.html">How to start a Go project in 2023</a></li>
+      <li><span class="date">2022-11-22</span><a href="post.html">Building a custom code search index in Go for searchcode.com</a></li>
+      <li><span class="date">2018-11-27</span><a href="post.html">Expert Excuses for Not Writing Unit Tests</a></li>
+      <li><span class="date">2018-09-19</span><a href="post.html">Sloc Cloc and Code Revisited &mdash; Optimizing an already fast Go application</a></li>
+      <li><span class="date">2018-04-16</span><a href="post.html">Sloc Cloc and Code &mdash; What happened on the way to faster Cloc</a></li>
+      <li><span class="date">2017-05-08</span><a href="post.html">Identify software licenses in Python using vector space search &amp; ngram keywords</a></li>
+      </ul>
+
+    </main>
+    <aside class="sidebar">
+      <div class="side-card about-card">
+        <h3>About</h3>
+        <p>I'm Ben Boyter. I build things that count code, search it and make it faster. Creator of <code>scc</code>, <code>cs</code> and searchcode.</p>
+      </div>
+      <div class="side-card links-card">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Mastodon</a></li>
+          <li><a href="#">RSS feed</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="site-footer">
+    <p>&copy; Ben Boyter &middot; Built with Hugo &middot; <a href="#">RSS</a></p>
+  </footer>
+</div>
+</body>
+</html>
